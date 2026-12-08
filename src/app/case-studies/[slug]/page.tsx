@@ -221,7 +221,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
       <BottomCtaSection
         eyebrow="Replicate These Metrics"
         title="Ready to Scale Your Brand's Acquisition ROAS?"
-        subtitle={`Connect with our growth architects at Satra Plaza, Vashi to discover how our ${item.category} systems can deliver predictable, scalable revenue for your company.`}
+        subtitle={`Connect with our growth architects in Juinagar, Navi Mumbai to discover how our ${item.category} systems can deliver predictable, scalable revenue for your company.`}
       />
     </div>
   );

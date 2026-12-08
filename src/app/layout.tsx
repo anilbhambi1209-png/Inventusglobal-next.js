@@ -36,10 +36,10 @@ export default function RootLayout({
     email: "info@inventusglobal.com",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Office no. 1209, 12th Floor, Satra Plaza, Sector 19D, Palm Beach Road",
-      addressLocality: "Vashi, Navi Mumbai",
+      streetAddress: "Office No 306, Ellora, Plot No 08, Sector 11, Opposite Juinagar Railway Station",
+      addressLocality: "Juinagar, Navi Mumbai",
       addressRegion: "Maharashtra",
-      postalCode: "400703",
+      postalCode: "400704",
       addressCountry: "IN",
     },
     openingHoursSpecification: {

@@ -50,8 +50,8 @@ export default function WhyUsPage() {
     },
     {
       icon: <Award size={24} />,
-      title: "Local Satra Plaza Presence",
-      desc: "Based at Office 1209, Satra Plaza, Vashi. You can meet our senior growth strategists in person whenever you need a face-to-face strategy audit.",
+      title: "Local Juinagar Presence",
+      desc: "Based at Office No 306, Ellora, Plot No 08, Sector 11, Opposite Juinagar Railway Station, Juinagar. You can meet our senior growth strategists in person whenever you need a face-to-face strategy audit.",
     },
   ];
 

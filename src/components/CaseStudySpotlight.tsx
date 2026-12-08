@@ -82,7 +82,7 @@ export default function CaseStudySpotlight() {
             <div className="manifesto-left-footer">
               <div className="manifesto-location-pill">
                 <MapPin size={14} />
-                <span>Satra Plaza, Vashi, Navi Mumbai</span>
+                <span>Juinagar, Navi Mumbai</span>
               </div>
 
               <Link href="/contact" className="manifesto-cta-btn">

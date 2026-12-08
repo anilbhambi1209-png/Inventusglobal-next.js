@@ -171,8 +171,8 @@ export default function CareersPage() {
     },
     {
       icon: <Building2 className={styles.perkIcon} size={24} />,
-      title: "Prime Vashi Office",
-      desc: "Work out of our modern office in Satra Plaza, Vashi with great food & connectivity.",
+      title: "Prime Juinagar Office",
+      desc: "Work out of our modern office in Ellora, Sector 11, opposite Juinagar Railway Station with great connectivity.",
     },
     {
       icon: <Users className={styles.perkIcon} size={24} />,
@@ -224,7 +224,7 @@ export default function CareersPage() {
           <div className={styles.careersPositionsHeader}>
             <span className="section-tag">WE ARE HIRING</span>
             <h2 className={styles.careersPositionsTitle}>Open Job Opportunities</h2>
-            <p className={styles.careersPositionsDesc}>Explore current full-time & hybrid openings at our Satra Plaza, Vashi office.</p>
+            <p className={styles.careersPositionsDesc}>Explore current full-time & hybrid openings at our Juinagar, Navi Mumbai office.</p>
           </div>
 
           <div className={styles.careersRolesList}>

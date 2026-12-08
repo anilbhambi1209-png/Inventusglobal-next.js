@@ -10,7 +10,7 @@ interface BottomCtaProps {
 export default function BottomCtaSection({
   eyebrow = "Senior Strategy Desk",
   title = "Ready to Accelerate Your Digital Revenue?",
-  subtitle = "Connect directly with our senior growth architects at Satra Plaza, Vashi, or explore our proven execution frameworks to unlock your brand's full commercial potential.",
+  subtitle = "Connect directly with our senior growth architects in Juinagar, Navi Mumbai, or explore our proven execution frameworks to unlock your brand's full commercial potential.",
 }: BottomCtaProps) {
   return (
     <BottomConversionCta

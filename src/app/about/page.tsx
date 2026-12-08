@@ -122,7 +122,7 @@ export default function AboutPage() {
           </h1>
 
           <p className={styles.heroDesc}>
-            Founded at Satra Plaza, Vashi, Inventus Global was built on a single
+            Founded in Navi Mumbai, Inventus Global was built on a single
             conviction: marketing should never be an expense line item — it must
             be an accountable, revenue-generating engine.
           </p>

@@ -346,7 +346,7 @@ export default function ContactPage() {
               <div className="contact-map-card">
                 <iframe
                   title="Inventus Global Office Location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.822827103289!2d73.00346387588147!3d19.071527852119857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c1395982ab11%3A0x7d6f5f3089d71ad6!2sSatra%20Plaza%2C%20Sector%2019D%2C%20Vashi%2C%20Navi%20Mumbai%2C%20Maharashtra%20400703!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+                  src="https://maps.google.com/maps?q=Ellora%20Plot%20No%2008%20Sector%2011%20Opposite%20Juinagar%20Railway%20Station%20Juinagar%20Navi%20Mumbai%20400704&t=&z=16&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="170"
                   style={{ border: 0, display: "block" }}

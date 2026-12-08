@@ -30,11 +30,11 @@ export default function BottomConversionCta({
   subBadge = "NO. IG-2026-GROWTH",
   titlePrefix = "Ready to Accelerate Your",
   titleHighlight = "Digital Revenue?",
-  description = "Your reserved strategy session with senior digital architects at Satra Plaza, Vashi. Zero junior handoffs, predictable multi-channel pipeline scale.",
+  description = "Your reserved strategy session with senior digital architects in Juinagar, Navi Mumbai. Zero junior handoffs, predictable multi-channel pipeline scale.",
   eyebrow,
   title,
   subtitle,
-  officeLocation = "Satra Plaza, Vashi",
+  officeLocation = "Juinagar, Navi Mumbai",
 }: BottomConversionCtaProps) {
   let displayPrefix = titlePrefix;
   let displayHighlight = titleHighlight;

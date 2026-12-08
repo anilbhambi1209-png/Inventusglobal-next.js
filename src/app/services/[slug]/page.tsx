@@ -111,7 +111,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <span>•</span>
               <span>✓ <strong>Turnaround:</strong> {service.turnaroundTime}</span>
               <span>•</span>
-              <span>✓ Office: Satra Plaza, Vashi</span>
+              <span>✓ Office: Juinagar, Navi Mumbai</span>
             </div>
           </div>
         </Container>
@@ -273,7 +273,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       <BottomCtaSection
         eyebrow={`Scale Your ${service.shortTitle}`}
         title={`Ready to Dominate with ${service.shortTitle}?`}
-        subtitle="Connect directly with our senior growth architects at Satra Plaza, Vashi to audit your numbers and deploy a high-ROI roadmap."
+        subtitle="Connect directly with our senior growth architects in Juinagar, Navi Mumbai to audit your numbers and deploy a high-ROI roadmap."
       />
     </div>
   );
