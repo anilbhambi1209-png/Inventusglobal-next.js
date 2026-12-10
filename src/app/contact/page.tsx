@@ -292,7 +292,7 @@ export default function ContactPage() {
 
               {/* Office Details Card */}
               <div className="contact-info-card">
-                <h3 className="contact-info-title">Vashi Headquarters</h3>
+                <h3 className="contact-info-title">Juinagar Headquarters</h3>
                 <p className="contact-info-sub">Inventus Global Office</p>
 
                 <div className="contact-info-list">

@@ -147,7 +147,7 @@ export default function WhyUsPage() {
             <span className={styles.guaranteesBadge}>ZERO-RISK PARTNERSHIP</span>
             <h2 className={styles.guaranteesTitle}>Experience the Inventus Growth Standard</h2>
             <p className={styles.guaranteesDesc}>
-              No lock-in contracts. 100% transparent attribution. Direct support from our senior growth team at Satra Plaza, Vashi.
+              No lock-in contracts. 100% transparent attribution. Direct support from our senior growth team at Ellora Fiesta, Juinagar.
             </p>
             <div className={styles.guaranteesActions}>
               <Link href="/contact" className={styles.btnPrimary}>

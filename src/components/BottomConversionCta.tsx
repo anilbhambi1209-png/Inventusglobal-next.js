@@ -184,7 +184,7 @@ export default function BottomConversionCta({
                   <span className={styles.bar4} />
                 </div>
                 <span className={styles.barcodeText}>
-                  ★ 99876-82853 • SATRA-PLAZA-VASHI ★
+                  ★ 99876-82853 • ELLORA-FIESTA-Juinagar ★
                 </span>
               </div>
 

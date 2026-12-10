@@ -60,7 +60,7 @@ export async function GET(request: Request) {
         \`slug\` VARCHAR(255) NOT NULL UNIQUE,
         \`department\` VARCHAR(100) NOT NULL,
         \`type\` VARCHAR(50) NOT NULL DEFAULT 'Full-Time',
-        \`location\` VARCHAR(150) NOT NULL DEFAULT 'Vashi, Navi Mumbai (On-Site)',
+        \`location\` VARCHAR(150) NOT NULL DEFAULT 'Juinagar, Navi Mumbai (On-Site)',
         \`experience\` VARCHAR(100) NOT NULL,
         \`salary\` VARCHAR(150) NULL,
         \`description\` TEXT NOT NULL,

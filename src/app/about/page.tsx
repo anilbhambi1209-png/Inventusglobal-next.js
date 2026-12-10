@@ -303,7 +303,7 @@ export default function AboutPage() {
               A Decade of Measurable Results
             </h2>
             <p className={styles.journeyDesc}>
-              From our first office in Vashi to managing multi-crore ad
+              From our first office in Juinagar to managing multi-crore ad
               portfolios and high-converting Next.js platforms.
             </p>
           </div>

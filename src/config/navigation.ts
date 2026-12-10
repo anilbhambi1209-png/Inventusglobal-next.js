@@ -29,7 +29,7 @@ export const navigationConfig = {
       description: "Dominating organic search, AI answer engines, and authority media.",
       services: [
         { title: "Search Engine Optimization (SEO)", href: "/services/search-engine-optimization", isPopular: true },
-        { title: "Local SEO & Google Maps Vashi", href: "/services/local-seo", isPopular: true },
+        { title: "Local SEO & Google Maps Juinagar", href: "/services/local-seo", isPopular: true },
         { title: "AI Search & GEO Optimization", href: "/services/ai-search-optimization" },
         { title: "Authority Content Marketing", href: "/services/content-marketing" },
         { title: "Digital PR & High-DA Mentions", href: "/services/digital-pr" },

@@ -26,13 +26,13 @@ const defaultPositions: JobPosition[] = [
     slug: "senior-performance-marketing-manager",
     department: "Paid Media",
     type: "Full-Time",
-    location: "Vashi, Navi Mumbai (On-Site)",
+    location: "Juinagar, Navi Mumbai (On-Site)",
     experience: "3+ Years Experience",
     salary: "Competitive + Performance Bonus",
     description:
       "Lead high-budget Google Ads and Meta campaign architectures. Optimize ROAS, manage CPA thresholds, and build automated negative keyword funnels.",
     requirements: [
-      "Proven track record managing ₹5L+ monthly ad spend",
+      "Proven track record managing â‚¹5L+ monthly ad spend",
       "Expertise in Google Ads (Search, PMax, Shopping) & Meta Ads",
       "Strong understanding of GA4, GTM, and server-side tracking",
       "Ability to analyze CVR, CTR, CAC, and LTV metrics",
@@ -45,7 +45,7 @@ const defaultPositions: JobPosition[] = [
     slug: "seo-growth-content-strategist",
     department: "Earned & Organic",
     type: "Full-Time",
-    location: "Vashi, Navi Mumbai (On-Site)",
+    location: "Juinagar, Navi Mumbai (On-Site)",
     experience: "2+ Years Experience",
     salary: "Competitive Retainer + Performance Perks",
     description:
@@ -64,7 +64,7 @@ const defaultPositions: JobPosition[] = [
     slug: "fullstack-nextjs-web-engineer",
     department: "Data & Engineering",
     type: "Full-Time",
-    location: "Vashi, Navi Mumbai (On-Site / Hybrid)",
+    location: "Juinagar, Navi Mumbai (On-Site / Hybrid)",
     experience: "2+ Years Experience",
     salary: "Industry Leading",
     description:
@@ -83,7 +83,7 @@ const defaultPositions: JobPosition[] = [
     slug: "shortform-video-creative-director",
     department: "Creative Studio",
     type: "Full-Time",
-    location: "Vashi, Navi Mumbai (On-Site)",
+    location: "Juinagar, Navi Mumbai (On-Site)",
     experience: "1+ Years Experience",
     salary: "Attractive Stipend + Revenue Share",
     description:
@@ -192,7 +192,7 @@ export default function CareersPage() {
               Build the Future of <span className="gradient-text">Digital Growth</span> With Us
             </h1>
             <p className={styles.careersHeroSubtitle}>
-              We are a high-octane growth agency headquartered in Satra Plaza, Vashi, Navi Mumbai. 
+              We are a high-octane growth agency headquartered in Ellora Fiesta, Juinagar, Navi Mumbai. 
               We partner with ambitious enterprises to scale revenue through performance ads, organic search, and Next.js platforms.
             </p>
           </div>
@@ -287,7 +287,7 @@ export default function CareersPage() {
               <div className={styles.applyOfficeBox}>
                 <h4 className={styles.officeTitle}>Corporate Headquarters</h4>
                 <p className={styles.officeText}>{siteConfig.address.full}</p>
-                <p className={styles.officeTiming}>Operating Hours: Mon–Sat (10:00 AM – 7:30 PM)</p>
+                <p className={styles.officeTiming}>Operating Hours: Monâ€“Sat (10:00 AM â€“ 7:30 PM)</p>
               </div>
             </div>
 

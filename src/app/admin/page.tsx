@@ -148,7 +148,7 @@ export default function AdminPage() {
   const [jobTitle, setJobTitle] = useState('');
   const [jobDepartment, setJobDepartment] = useState('Paid Media');
   const [jobType, setJobType] = useState('Full-Time');
-  const [jobLocation, setJobLocation] = useState('Vashi, Navi Mumbai (On-Site)');
+  const [jobLocation, setJobLocation] = useState('Juinagar, Navi Mumbai (On-Site)');
   const [jobExperience, setJobExperience] = useState('2+ Years Experience');
   const [jobSalary, setJobSalary] = useState('Competitive + Performance Bonus');
   const [jobDescription, setJobDescription] = useState('');
@@ -550,7 +550,7 @@ export default function AdminPage() {
     setJobTitle('');
     setJobDepartment('Paid Media');
     setJobType('Full-Time');
-    setJobLocation('Vashi, Navi Mumbai (On-Site)');
+    setJobLocation('Juinagar, Navi Mumbai (On-Site)');
     setJobExperience('2+ Years Experience');
     setJobSalary('Competitive + Performance Bonus');
     setJobDescription('');

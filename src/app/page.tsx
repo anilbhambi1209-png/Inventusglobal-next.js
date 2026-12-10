@@ -15,7 +15,7 @@ import ScrollContactModal from "@/components/ScrollContactModal";
 export const metadata: Metadata = {
   title: "Inventus Global | Digital Marketing & Growth Agency Navi Mumbai",
   description:
-    "Data-driven digital marketing, Google PPC campaigns, ROI-focused organic SEO, social media marketing, and Next.js web applications in Satra Plaza, Vashi, Navi Mumbai.",
+    "Data-driven digital marketing, Google PPC campaigns, ROI-focused organic SEO, social media marketing, and Next.js web applications in Ellora Fiesta, Juinagar, Navi Mumbai.",
 };
 
 export const revalidate = 1800; // 30-minute ISR edge caching (super-fast TTFB, protects database)

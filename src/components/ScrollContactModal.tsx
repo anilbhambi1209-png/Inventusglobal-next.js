@@ -329,7 +329,7 @@ export default function ScrollContactModal() {
                     id="modal-location"
                     type="text"
                     required
-                    placeholder="e.g. Vashi, Navi Mumbai"
+                    placeholder="e.g. Juinagar, Navi Mumbai"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     className="simple-modal-input"
@@ -371,7 +371,7 @@ export default function ScrollContactModal() {
               {/* Micro Trust Proof */}
               <div className="simple-modal-footer-proof">
                 <ShieldCheck size={13} className="text-orange" />
-                <span>100% Free &amp; Confidential • 4-Hour Response • Satra Plaza, Vashi</span>
+                <span>100% Free &amp; Confidential â€¢ 4-Hour Response â€¢ Ellora Fiesta, Juinagar</span>
               </div>
             </form>
           </div>

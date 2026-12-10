@@ -4,7 +4,7 @@ export interface JobPosition {
   slug: string;
   department: string;
   type: string; // e.g. "Full-Time", "Part-Time", "Internship", "Contract"
-  location: string; // e.g. "Vashi, Navi Mumbai (On-Site)"
+  location: string; // e.g. "Juinagar, Navi Mumbai (On-Site)"
   experience: string; // e.g. "2+ Years Experience"
   salary: string; // e.g. "Competitive + Performance Bonus"
   description: string;
