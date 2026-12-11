@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import pool from '@/lib/db';
-import fs from 'fs';
-import path from 'path';
+import { appendPendingRecord, syncPendingRecords } from '@/lib/offlineSync';
 
 let leadsTableInitialized = false;
 
@@ -28,20 +27,6 @@ async function ensureLeadsTable() {
   leadsTableInitialized = true;
 }
 
-function saveLeadToBackup(leadData: Record<string, any>) {
-  try {
-    const backupDir = path.join(process.cwd(), 'src', 'data');
-    if (!fs.existsSync(backupDir)) {
-      fs.mkdirSync(backupDir, { recursive: true });
-    }
-    const backupFile = path.join(backupDir, 'leads-backup.jsonl');
-    const entry = JSON.stringify({ ...leadData, recorded_at: new Date().toISOString() }) + '\n';
-    fs.appendFileSync(backupFile, entry, 'utf8');
-  } catch (err) {
-    console.error('Failed to append lead to backup file:', err);
-  }
-}
-
 export async function POST(request: Request) {
   try {
     const body = await request.json().catch(() => ({}));
@@ -65,10 +50,25 @@ export async function POST(request: Request) {
       page_url: page_url ? String(page_url).slice(0, 512) : null,
     };
 
-    // Attempt to persist to MySQL
+    // Attempt to persist to MySQL (and sync any previously offline leads first)
     let dbSaved = false;
     try {
       await ensureLeadsTable();
+      await syncPendingRecords('leads-backup.jsonl', async (item) => {
+        await pool.execute(
+          `INSERT INTO \`leads\` (\`type\`, \`name\`, \`email\`, \`phone\`, \`service\`, \`message\`, \`page_url\`)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          [
+            item.type || 'contact',
+            item.name || null,
+            item.email,
+            item.phone || null,
+            item.service || null,
+            item.message || null,
+            item.page_url || null,
+          ]
+        );
+      });
       await pool.execute(
         `INSERT INTO \`leads\` (\`type\`, \`name\`, \`email\`, \`phone\`, \`service\`, \`message\`, \`page_url\`)
          VALUES (?, ?, ?, ?, ?, ?, ?)`,
@@ -88,7 +88,22 @@ export async function POST(request: Request) {
     }
 
     // Always record to persistent backup file to guarantee zero data loss
-    saveLeadToBackup({ ...cleanLead, db_saved: dbSaved });
+    appendPendingRecord('leads-backup.jsonl', { ...cleanLead, db_saved: dbSaved });
+
+    // Forward lead to Formspree so inquiries are delivered via email even if MySQL is down
+    const formspreeUrl = process.env.FORMSPREE_ENDPOINT || 'https://formspree.io/f/xjyrykjk';
+    try {
+      await fetch(formspreeUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(cleanLead),
+      });
+    } catch (formspreeError) {
+      console.error('Failed to forward lead to Formspree:', formspreeError);
+    }
 
     return NextResponse.json({
       success: true,

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import pool from '@/lib/db';
+import { appendPendingRecord, syncPendingRecords } from '@/lib/offlineSync';
 import type { RowDataPacket, ResultSetHeader } from 'mysql2';
 import { isAuthenticated } from '@/lib/auth';
 
@@ -89,26 +90,86 @@ export async function POST(request: Request) {
       );
     }
 
-    const insertSql = `
-      INSERT INTO \`job_applications\` (
-        job_id, role_applied, full_name, email, phone, experience, portfolio, status
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, 'new')
-    `;
+    let insertId: number | null = null;
+    let dbSaved = false;
+    try {
+      await ensureApplicationsTable();
+      await syncPendingRecords('applications-backup.jsonl', async (item) => {
+        await pool.execute(
+          `INSERT INTO \`job_applications\` (
+            job_id, role_applied, full_name, email, phone, experience, portfolio, status
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, 'new')`,
+          [
+            item.job_id ?? null,
+            item.role_applied,
+            item.full_name,
+            item.email,
+            item.phone,
+            item.experience ?? null,
+            item.portfolio ?? '',
+          ]
+        );
+      });
 
-    const [result] = await pool.execute<ResultSetHeader>(insertSql, [
+      const insertSql = `
+        INSERT INTO \`job_applications\` (
+          job_id, role_applied, full_name, email, phone, experience, portfolio, status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, 'new')
+      `;
+
+      const [result] = await pool.execute<ResultSetHeader>(insertSql, [
+        job_id,
+        role_applied,
+        full_name.trim(),
+        email.trim(),
+        phone.trim(),
+        experience,
+        portfolio.trim(),
+      ]);
+      insertId = result.insertId;
+      dbSaved = true;
+    } catch (dbError) {
+      console.error('Failed to save application in MySQL, writing to backup:', dbError);
+    }
+
+    appendPendingRecord('applications-backup.jsonl', {
       job_id,
       role_applied,
-      full_name.trim(),
-      email.trim(),
-      phone.trim(),
+      full_name: full_name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
       experience,
-      portfolio.trim(),
-    ]);
+      portfolio: portfolio.trim(),
+      db_saved: dbSaved,
+    });
+
+    // Forward job application to Formspree so it is also delivered via email
+    const formspreeUrl = process.env.FORMSPREE_ENDPOINT || 'https://formspree.io/f/xjyrykjk';
+    try {
+      await fetch(formspreeUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          type: 'job_application',
+          role_applied,
+          full_name: full_name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          experience,
+          portfolio: portfolio.trim(),
+        }),
+      });
+    } catch (formspreeError) {
+      console.error('Failed to forward application to Formspree:', formspreeError);
+    }
 
     return NextResponse.json({
       success: true,
       message: 'Application submitted successfully',
-      id: result.insertId,
+      id: insertId,
     });
   } catch (error: any) {
     console.error('POST /api/applications error:', error);
