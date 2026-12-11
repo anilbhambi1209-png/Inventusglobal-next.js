@@ -24,8 +24,18 @@ interface Props {
 export const revalidate = 1800; // 30-minute ISR edge caching for high performance
 
 export async function generateStaticParams() {
-  const blogs = getAllBlogs();
-  return blogs.map((b) => ({ slug: b.slug }));
+  const slugSet = new Set<string>(getAllBlogs().map((b) => b.slug));
+  try {
+    const [rows] = await pool.query<RowDataPacket[]>(
+      'SELECT slug FROM blogs WHERE is_published = 1'
+    );
+    for (const row of rows || []) {
+      if (row.slug) slugSet.add(String(row.slug));
+    }
+  } catch {
+    // Fallback to static slugs only
+  }
+  return Array.from(slugSet).map((slug) => ({ slug }));
 }
 
 function slugify(text: string): string {
@@ -361,7 +371,7 @@ export default async function BlogPostPage({ params }: Props) {
                 src={blog.cover_image}
                 alt={blog.title}
                 width={1200}
-                height={600}
+                height={675}
                 priority
                 unoptimized
                 className="article-hero-image"
@@ -375,7 +385,7 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="container">
         <div className="article-layout">
           {/* Article Main Body (Left side) */}
-          <main className="article-main">
+          <article className="article-main">
             {/* Quick Summary Callout Box */}
             {blog.excerpt && (
               <div
@@ -532,7 +542,7 @@ export default async function BlogPostPage({ params }: Props) {
                   ))}
               </div>
             </div>
-          </main>
+          </article>
 
           {/* Right Sidebar: Sticky Table of Contents */}
           <aside className="article-sidebar">
@@ -575,9 +585,10 @@ export default async function BlogPostPage({ params }: Props) {
                       <Image
                         src={related.cover_image}
                         alt={related.title}
-                        width={400}
-                        height={220}
-                        style={{ width: '100%', height: '180px', objectFit: 'cover' }}
+                        width={640}
+                        height={360}
+                        unoptimized
+                        style={{ width: '100%', aspectRatio: '16 / 9', height: 'auto', objectFit: 'cover', display: 'block' }}
                       />
                     </Link>
                   )}

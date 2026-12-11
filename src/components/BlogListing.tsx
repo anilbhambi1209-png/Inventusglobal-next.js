@@ -106,11 +106,11 @@ export default function BlogListing({ initialBlogs }: BlogListingProps) {
                   <Image
                     src={featured.coverImage}
                     alt={featured.title}
-                    width={640}
-                    height={360}
+                    width={1200}
+                    height={675}
                     priority
                     unoptimized
-                    style={{ width: "100%", height: "100%", objectFit: "contain", background: "#0b1120" }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                 </Link>
 
@@ -164,10 +164,10 @@ export default function BlogListing({ initialBlogs }: BlogListingProps) {
                     <Image
                       src={blog.coverImage}
                       alt={blog.title}
-                      width={260}
-                      height={160}
+                      width={640}
+                      height={360}
                       unoptimized
-                      style={{ width: "100%", height: "100%", objectFit: "contain", background: "#0b1120" }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
                     />
                   </Link>
                 </article>

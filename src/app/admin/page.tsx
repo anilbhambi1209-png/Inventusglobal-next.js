@@ -32,10 +32,12 @@ import {
   Globe,
   ArrowRightLeft,
   Link2,
+  Crop,
 } from 'lucide-react';
 import styles from './admin.module.css';
 import { compressImage } from '@/utils/imageCompressor';
 import { JobPosition, JobApplication } from '@/types/career';
+import ImageCropModal from '@/components/ImageCropModal';
 
 // Dynamic import of RichTextEditor to ensure 100% client-side execution
 const RichTextEditor = dynamic(
@@ -104,6 +106,10 @@ export default function AdminPage() {
 
   const coverFileInputRef = useRef<HTMLInputElement>(null);
   const [coverUploading, setCoverUploading] = useState(false);
+  const [cropTarget, setCropTarget] = useState<{
+    source: File | string;
+    mode: 'cover' | 'media';
+  } | null>(null);
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
@@ -386,15 +392,13 @@ export default function AdminPage() {
   // ====================================================
   // Blog Handlers
   // ====================================================
-  const handleCoverFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const rawFile = e.target.files?.[0];
-    if (!rawFile) return;
-
+  const uploadCroppedFile = async (croppedFile: File, mode: 'cover' | 'media') => {
     try {
-      setCoverUploading(true);
-      const file = await compressImage(rawFile);
+      if (mode === 'cover') setCoverUploading(true);
+      else setUploadingGallery(true);
+
       const formData = new FormData();
-      formData.append('file', file);
+      formData.append('file', croppedFile);
 
       const res = await fetch('/api/upload', {
         method: 'POST',
@@ -403,19 +407,33 @@ export default function AdminPage() {
 
       const data = await res.json();
       if (data.success && data.url) {
-        setCoverImage(data.url);
+        if (mode === 'cover') {
+          setCoverImage(data.url);
+          setSuccessMessage('16:9 cover image cropped and uploaded!');
+        } else {
+          setSuccessMessage('16:9 image cropped and saved to Media Gallery!');
+        }
+        await loadMedia();
+        setCropTarget(null);
       } else {
-        alert(data.error || 'Failed to upload cover image');
+        alert(data.error || 'Failed to upload cropped image');
       }
     } catch (err) {
-      console.error('Cover upload error:', err);
-      alert('Error uploading cover image');
+      console.error('Cropped upload error:', err);
+      alert('Error uploading cropped image');
     } finally {
       setCoverUploading(false);
-      if (coverFileInputRef.current) {
-        coverFileInputRef.current.value = '';
-      }
+      setUploadingGallery(false);
     }
+  };
+
+  const handleCoverFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawFile = e.target.files?.[0];
+    if (coverFileInputRef.current) {
+      coverFileInputRef.current.value = '';
+    }
+    if (!rawFile) return;
+    setCropTarget({ source: rawFile, mode: 'cover' });
   };
 
   const resetBlogForm = () => {
@@ -955,17 +973,31 @@ export default function AdminPage() {
               <div className={styles.sidebarCard}>
                 <div className={styles.sidebarCardHeader}>
                   <h3 className={styles.sidebarCardTitle}>
-                    <ImageIcon size={16} /> Cover Image
+                    <ImageIcon size={16} /> Cover Image (16:9)
                   </h3>
-                  <button
-                    type="button"
-                    onClick={() => coverFileInputRef.current?.click()}
-                    disabled={coverUploading}
-                    className={styles.btnOutline}
-                    style={{ padding: '4px 10px', fontSize: '0.78rem' }}
-                  >
-                    {coverUploading ? 'Compressing...' : 'Upload'}
-                  </button>
+                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                    {coverImage && (
+                      <button
+                        type="button"
+                        onClick={() => setCropTarget({ source: coverImage, mode: 'cover' })}
+                        disabled={coverUploading}
+                        className={styles.btnOutline}
+                        style={{ padding: '4px 9px', fontSize: '0.76rem' }}
+                        title="Crop or adjust fit to 16:9"
+                      >
+                        <Crop size={12} /> Crop
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => coverFileInputRef.current?.click()}
+                      disabled={coverUploading}
+                      className={styles.btnOutline}
+                      style={{ padding: '4px 10px', fontSize: '0.78rem' }}
+                    >
+                      {coverUploading ? 'Uploading...' : 'Upload'}
+                    </button>
+                  </div>
                   <input
                     ref={coverFileInputRef}
                     type="file"
@@ -1695,6 +1727,14 @@ export default function AdminPage() {
                   </div>
                   <div className={styles.mediaActionsRow}>
                     <button
+                      onClick={() => setCropTarget({ source: item.url, mode: 'media' })}
+                      className={styles.btnOutline}
+                      style={{ padding: '5px 9px', fontSize: '0.78rem' }}
+                      title="Crop & fit to standard 16:9"
+                    >
+                      <Crop size={13} /> 16:9
+                    </button>
+                    <button
                       onClick={() => handleCopyMediaUrl(item.url, item.id)}
                       className={styles.btnOutline}
                       style={{ padding: '5px 10px', fontSize: '0.78rem' }}
@@ -2000,6 +2040,14 @@ export default function AdminPage() {
             </form>
           </div>
         </div>
+      )}
+
+      {cropTarget && (
+        <ImageCropModal
+          source={cropTarget.source}
+          onConfirm={(croppedFile) => uploadCroppedFile(croppedFile, cropTarget.mode)}
+          onClose={() => setCropTarget(null)}
+        />
       )}
     </div>
   );

@@ -14,6 +14,17 @@ export async function GET(request: Request) {
       );
     }
 
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS media (
+        id VARCHAR(128) PRIMARY KEY,
+        filename VARCHAR(255) NOT NULL,
+        mime_type VARCHAR(100) NOT NULL,
+        data LONGBLOB NOT NULL,
+        size_bytes INT NOT NULL,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
     const [rows] = await pool.query<RowDataPacket[]>(
       'SELECT id, filename, mime_type, size_bytes, created_at FROM `media` ORDER BY created_at DESC'
     );

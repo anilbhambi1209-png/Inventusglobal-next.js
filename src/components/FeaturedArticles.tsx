@@ -60,8 +60,8 @@ export default function FeaturedArticles({ blogs }: FeaturedArticlesProps) {
               <Image
                 src={featured.coverImage || "/placeholder-blog.jpg"}
                 alt={featured.title}
-                width={700}
-                height={400}
+                width={1200}
+                height={675}
                 className="articles-hero-img"
                 unoptimized
               />
@@ -129,8 +129,8 @@ export default function FeaturedArticles({ blogs }: FeaturedArticlesProps) {
                     <Image
                       src={b.coverImage || "/placeholder-blog.jpg"}
                       alt={b.title}
-                      width={500}
-                      height={260}
+                      width={1200}
+                      height={675}
                       className="articles-side-thumb"
                       unoptimized
                     />
