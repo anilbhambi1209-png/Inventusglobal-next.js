@@ -196,6 +196,7 @@ export async function POST(request: Request) {
 
     revalidatePath('/');
     revalidatePath('/blog');
+    revalidatePath('/sitemap.xml');
 
     return NextResponse.json(
       {

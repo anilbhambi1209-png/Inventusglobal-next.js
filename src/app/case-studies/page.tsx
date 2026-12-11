@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { TrendingUp, ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { getAllCaseStudies } from "@/data/case-studies";
+import { buildBreadcrumbSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
@@ -13,13 +15,27 @@ export const metadata: Metadata = {
   title: "Verified Case Studies & ROI Proof | Inventus Global",
   description:
     "Explore verified client case studies from Inventus Global across luxury real estate, D2C health, healthcare chains, and B2B SaaS in Navi Mumbai and Mumbai.",
+  alternates: {
+    canonical: "/case-studies",
+  },
+  openGraph: {
+    title: "Verified Case Studies & ROI Proof | Inventus Global",
+    description:
+      "Explore verified client case studies from Inventus Global across luxury real estate, D2C health, healthcare chains, and B2B SaaS in Navi Mumbai and Mumbai.",
+    url: "/case-studies",
+  },
 };
 
 export default function CaseStudiesPage() {
   const cases = getAllCaseStudies();
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Case Studies", path: "/case-studies" },
+  ]);
 
   return (
     <div>
+      <JsonLd data={breadcrumbSchema} />
       {/* Header */}
       <section style={{ background: "linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)", padding: "72px 0 48px", borderBottom: "1px solid var(--border-light)" }}>
         <Container>

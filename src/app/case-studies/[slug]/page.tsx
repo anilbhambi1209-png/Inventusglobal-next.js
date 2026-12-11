@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { getAllCaseStudies, getCaseStudyBySlug } from "@/data/case-studies";
 import { siteConfig } from "@/config/site";
+import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
@@ -41,14 +43,26 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
     return { title: "Case Study | Inventus Global" };
   }
 
+  const canonicalUrl = `${siteConfig.url}/case-studies/${item.slug}`;
+
   return {
     title: `${item.headline} | Inventus Global Case Study`,
     description: item.summary,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title: item.headline,
       description: item.summary,
-      url: `${siteConfig.url}/case-studies/${item.slug}`,
+      url: canonicalUrl,
+      type: "article",
       images: [{ url: item.image, alt: item.client }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: item.headline,
+      description: item.summary,
+      images: [item.image],
     },
   };
 }
@@ -61,8 +75,25 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
     notFound();
   }
 
+  const canonicalUrl = `${siteConfig.url}/case-studies/${item.slug}`;
+  const articleSchema = buildArticleSchema({
+    type: "Article",
+    headline: item.headline,
+    description: item.summary,
+    url: canonicalUrl,
+    image: item.image,
+    section: item.category,
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Case Studies", path: "/case-studies" },
+    { name: item.client, path: `/case-studies/${item.slug}` },
+  ]);
+
   return (
     <div>
+      <JsonLd data={articleSchema} />
+      <JsonLd data={breadcrumbSchema} />
       {/* Header Banner */}
       <section style={{ background: "linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)", padding: "64px 0 44px", borderBottom: "1px solid var(--border-light)" }}>
         <Container>

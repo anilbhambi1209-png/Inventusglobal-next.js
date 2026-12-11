@@ -5,11 +5,22 @@ import BlogListing from '@/components/BlogListing';
 import { BlogPost } from '@/types/blog';
 
 import { getAllBlogs } from '@/utils/blogStore';
+import { buildBreadcrumbSchema } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Marketing Insights & Playbooks | Inventus Global',
   description:
     'Step-by-step performance marketing blueprints, search engine optimization frameworks, and paid advertising analysis from Inventus Global.',
+  alternates: {
+    canonical: '/blog',
+  },
+  openGraph: {
+    title: 'Marketing Insights & Playbooks | Inventus Global',
+    description:
+      'Step-by-step performance marketing blueprints, search engine optimization frameworks, and paid advertising analysis from Inventus Global.',
+    url: '/blog',
+  },
 };
 
 export const revalidate = 1800; // 30-minute ISR edge caching for high performance
@@ -43,7 +54,7 @@ async function getPublishedBlogs(): Promise<BlogPost[]> {
           role: row.author_role || 'Growth Specialist',
           avatar:
             row.author_avatar ||
-            'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+            '/images/placeholder-avatar.svg',
         },
         readingTime: row.reading_time || '5 min read',
         publishedAt: row.published_at
@@ -61,9 +72,14 @@ async function getPublishedBlogs(): Promise<BlogPost[]> {
 
 export default async function BlogPage() {
   const blogs = await getPublishedBlogs();
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog' },
+  ]);
 
   return (
     <div>
+      <JsonLd data={breadcrumbSchema} />
       {/* Blog Page Hero Header */}
       <section
         style={{

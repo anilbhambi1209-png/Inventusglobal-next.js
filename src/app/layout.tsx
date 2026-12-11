@@ -5,19 +5,64 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import FloatingSocialBar from "@/components/FloatingSocialBar";
+import JsonLd from "@/components/JsonLd";
+import { siteConfig } from "@/config/site";
+import { buildGlobalSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Inventus Global | Digital Marketing & Growth Agency",
-  description:
-    "Data-driven digital marketing, Google PPC campaigns, ROI-focused organic SEO, and web development in Navi Mumbai.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: `${siteConfig.name} | Digital Marketing & Growth Agency Navi Mumbai`,
+    template: "%s",
+  },
+  description: siteConfig.description,
+  keywords: [
+    "Digital Marketing Agency Navi Mumbai",
+    "PPC Agency Juinagar",
+    "Google Ads Agency Navi Mumbai",
+    "SEO Services Navi Mumbai",
+    "Next.js Web Development India",
+    "Performance Marketing Agency",
+    "Inventus Global",
+  ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Inventus Global | Digital Marketing & Growth Agency",
-    description:
-      "Data-driven digital marketing, Google PPC campaigns, ROI-focused organic SEO, and web development in Navi Mumbai.",
-    url: "https://inventusglobal.com",
-    siteName: "Inventus Global",
-    locale: "en_US",
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — ${siteConfig.tagline}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    images: [siteConfig.ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -26,50 +71,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Inventus Global",
-    image: "https://inventusglobal.com/inventus-logo.png",
-    "@id": "https://inventusglobal.com",
-    url: "https://inventusglobal.com",
-    telephone: "+91 99876 82853",
-    email: "info@inventusglobal.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Office No 306, Ellora, Plot No 08, Sector 11, Opposite Juinagar Railway Station",
-      addressLocality: "Juinagar, Navi Mumbai",
-      addressRegion: "Maharashtra",
-      postalCode: "400704",
-      addressCountry: "IN",
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      opens: "10:00",
-      closes: "19:30"
-    },
-    sameAs: [
-      "https://www.instagram.com/globalinventus/",
-      "https://www.facebook.com/people/Inventus-Global/61591748107195/",
-      "https://www.linkedin.com/company/inventusglobal"
-    ]
-  };
+  const globalSchema = buildGlobalSchema();
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={globalSchema} />
       </head>
       <body suppressHydrationWarning>
         <Script

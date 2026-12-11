@@ -15,6 +15,12 @@ import {
 import { getAllServices, getServiceBySlug } from "@/data/services";
 import { getCaseStudyBySlug } from "@/data/case-studies";
 import { siteConfig } from "@/config/site";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildServiceSchema,
+} from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
@@ -41,13 +47,26 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     return { title: "Service | Inventus Global" };
   }
 
+  const canonicalUrl = `${siteConfig.url}/services/${service.slug}`;
+
   return {
     title: `${service.title} | Inventus Global Navi Mumbai`,
     description: service.shortDesc,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title: `${service.title} | Inventus Global`,
       description: service.shortDesc,
-      url: `${siteConfig.url}/services/${service.slug}`,
+      url: canonicalUrl,
+      type: "website",
+      images: [{ url: siteConfig.ogImage, alt: service.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${service.title} | Inventus Global`,
+      description: service.shortDesc,
+      images: [siteConfig.ogImage],
     },
   };
 }
@@ -64,8 +83,24 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     ? getCaseStudyBySlug(service.relatedCaseStudySlug)
     : null;
 
+  const serviceSchema = buildServiceSchema({
+    name: service.title,
+    description: service.shortDesc,
+    slug: service.slug,
+    category: service.category,
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: service.title, path: `/services/${service.slug}` },
+  ]);
+  const faqSchema = service.faqs.length > 0 ? buildFaqSchema(service.faqs) : null;
+
   return (
     <div>
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema} />
+      {faqSchema && <JsonLd data={faqSchema} />}
       {/* Service Hero Header */}
       <section style={{ background: "linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)", padding: "72px 0 54px", borderBottom: "1px solid var(--border-light)" }}>
         <Container>

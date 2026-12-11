@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import styles from "./ContinuousLearningMarquee.module.css";
 
 export default function ContinuousLearningMarquee() {
@@ -71,10 +72,11 @@ export default function ContinuousLearningMarquee() {
                 className={`learning-brand-tile ${styles['learning-brand-tile']}`}
                 title={brand.name}
               >
-                <img
+                <Image
                   src={brand.image}
-                  alt={brand.name}
-                  loading="lazy"
+                  alt={`Inventus Global client partner logo - ${brand.name}`}
+                  width={134}
+                  height={42}
                   className={styles['brand-tile-img']}
                 />
               </div>

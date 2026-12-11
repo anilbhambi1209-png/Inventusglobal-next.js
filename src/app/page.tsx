@@ -16,6 +16,15 @@ export const metadata: Metadata = {
   title: "Inventus Global | Digital Marketing & Growth Agency Navi Mumbai",
   description:
     "Data-driven digital marketing, Google PPC campaigns, ROI-focused organic SEO, social media marketing, and Next.js web applications in Ellora Fiesta, Juinagar, Navi Mumbai.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Inventus Global | Digital Marketing & Growth Agency Navi Mumbai",
+    description:
+      "Data-driven digital marketing, Google PPC campaigns, ROI-focused organic SEO, social media marketing, and Next.js web applications in Ellora Fiesta, Juinagar, Navi Mumbai.",
+    url: "/",
+  },
 };
 
 export const revalidate = 1800; // 30-minute ISR edge caching (super-fast TTFB, protects database)
@@ -50,7 +59,7 @@ async function getRecentBlogs(): Promise<BlogPost[]> {
           role: row.author_role || 'Growth Specialist',
           avatar:
             row.author_avatar ||
-            'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+            '/images/placeholder-avatar.svg',
         },
         readingTime: row.reading_time || '5 min read',
         publishedAt: row.published_at

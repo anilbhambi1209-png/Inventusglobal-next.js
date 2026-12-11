@@ -13,6 +13,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { getAllServices } from "@/data/services";
+import { buildBreadcrumbSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
@@ -25,6 +27,15 @@ export const metadata: Metadata = {
   title: "Growth & Performance Marketing Services | Inventus Global",
   description:
     "Explore Inventus Global's full spectrum of growth solutions: Google Ads PPC, Technical & Local SEO, Meta Ad Funnels, and Next.js Web Platforms in Navi Mumbai.",
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: "Growth & Performance Marketing Services | Inventus Global",
+    description:
+      "Explore Inventus Global's full spectrum of growth solutions: Google Ads PPC, Technical & Local SEO, Meta Ad Funnels, and Next.js Web Platforms in Navi Mumbai.",
+    url: "/services",
+  },
 };
 
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -41,9 +52,14 @@ const serviceIcons: Record<string, React.ReactNode> = {
 
 export default function ServicesPage() {
   const services = getAllServices();
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
 
   return (
     <div>
+      <JsonLd data={breadcrumbSchema} />
       {/* Services Hub Hero Header */}
       <section style={{ background: "linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)", padding: "72px 0 48px", borderBottom: "1px solid var(--border-light)" }}>
         <Container>

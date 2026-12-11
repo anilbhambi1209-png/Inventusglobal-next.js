@@ -4,8 +4,8 @@ export const siteConfig = {
   tagline: "Digital Marketing & Growth Agency",
   description:
     "Data-driven digital marketing, Google PPC campaigns, ROI-focused organic SEO, social media marketing, and Next.js web applications in Navi Mumbai.",
-  url: "https://inventusglobal.com",
-  ogImage: "https://inventusglobal.com/inventus-logo.png",
+  url: "https://www.inventusglobal.com",
+  ogImage: "https://www.inventusglobal.com/inventus-logo.png",
   contact: {
     primaryPhone: "+91 99876 82853",
     primaryPhoneRaw: "+919987682853",
@@ -17,13 +17,13 @@ export const siteConfig = {
       )}`,
   },
   address: {
-    office: "Office No 306, Ellora, Plot No 08",
+    office: "Office No 306, Ellora Fiesta, Plot No 08",
     landmark: "Sector 11, Opposite Juinagar Railway Station",
     locality: "Juinagar, Navi Mumbai",
     region: "Maharashtra",
     postalCode: "400704",
     country: "India",
-    full: "Office No 306, Ellora, Plot No 08, Sector 11, Opposite Juinagar Railway Station, Juinagar - Navi Mumbai 400704",
+    full: "Office No 306, Ellora Fiesta, Plot No 08, Sector 11, Opposite Juinagar Railway Station, Juinagar - Navi Mumbai 400704",
     mapsUrl: "https://maps.app.goo.gl/GgVoY7KFnwhAkoDM7",
   },
   hours: {

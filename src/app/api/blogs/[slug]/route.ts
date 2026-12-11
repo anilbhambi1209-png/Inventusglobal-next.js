@@ -1,7 +1,15 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import pool from '@/lib/db';
 import type { RowDataPacket, ResultSetHeader } from 'mysql2';
 import { isAuthenticated } from '@/lib/auth';
+
+function revalidateBlogRoutes(slug: string) {
+  revalidatePath('/');
+  revalidatePath('/blog');
+  revalidatePath(`/blog/${slug}`);
+  revalidatePath('/sitemap.xml');
+}
 
 function calculateReadingTime(htmlContent: string): string {
   const text = htmlContent.replace(/<[^>]*>/g, ' ');
@@ -173,6 +181,7 @@ export async function PUT(
     const updateSql = `UPDATE \`blogs\` SET ${updates.join(', ')} WHERE slug = ?`;
 
     await pool.execute<ResultSetHeader>(updateSql, values);
+    revalidateBlogRoutes(slug);
 
     return NextResponse.json({
       success: true,
@@ -219,6 +228,8 @@ export async function DELETE(
         { status: 404 }
       );
     }
+
+    revalidateBlogRoutes(slug);
 
     return NextResponse.json({
       success: true,

@@ -13,15 +13,30 @@ import {
   Award,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { buildBreadcrumbSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import styles from "./why-us.module.css";
 
 export const metadata: Metadata = {
   title: "Why Inventus Global | Performance Guarantee & Methodology",
   description:
     "Discover why ambitious businesses in Navi Mumbai and Mumbai partner with Inventus Global. Monthly rolling agreements, 4.8x average ROAS, and zero long-term lock-ins.",
+  alternates: {
+    canonical: "/why-us",
+  },
+  openGraph: {
+    title: "Why Inventus Global | Performance Guarantee & Methodology",
+    description:
+      "Discover why ambitious businesses in Navi Mumbai and Mumbai partner with Inventus Global. Monthly rolling agreements, 4.8x average ROAS, and zero long-term lock-ins.",
+    url: "/why-us",
+  },
 };
 
 export default function WhyUsPage() {
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Why Us", path: "/why-us" },
+  ]);
   const pillars = [
     {
       icon: <TrendingUp size={24} />,
@@ -51,7 +66,7 @@ export default function WhyUsPage() {
     {
       icon: <Award size={24} />,
       title: "Local Juinagar Presence",
-      desc: "Based at Office No 306, Ellora, Plot No 08, Sector 11, Opposite Juinagar Railway Station, Juinagar. You can meet our senior growth strategists in person whenever you need a face-to-face strategy audit.",
+      desc: "Based at Office No 306, Ellora Fiesta, Plot No 08, Sector 11, Opposite Juinagar Railway Station, Juinagar. You can meet our senior growth strategists in person whenever you need a face-to-face strategy audit.",
     },
   ];
 
@@ -67,6 +82,7 @@ export default function WhyUsPage() {
 
   return (
     <div className={styles.whyUsWrap}>
+      <JsonLd data={breadcrumbSchema} />
       {/* Hero Section */}
       <section className={styles.heroSection}>
         <div className="container">

@@ -12,6 +12,9 @@ import { TableOfContentItem } from '@/types/blog';
 import { ArrowLeft, Calendar, Clock, Sparkles } from 'lucide-react';
 
 import { getAllBlogs, getBlogBySlug } from '@/utils/blogStore';
+import { siteConfig } from '@/config/site';
+import { buildArticleSchema, buildBreadcrumbSchema } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -124,7 +127,7 @@ async function getBlogBySlugFromDb(slug: string) {
     author_role: staticBlog.author?.role || 'Growth Specialist',
     author_avatar:
       staticBlog.author?.avatar ||
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+      '/images/placeholder-avatar.svg',
     reading_time: staticBlog.readingTime,
     published_at: staticBlog.publishedAt,
   } as any;
@@ -180,27 +183,51 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const title = blog.meta_title || `${blog.title} | Inventus Global`;
+  const description = blog.meta_description || blog.excerpt || blog.title;
+  const canonicalUrl = blog.canonical_url || `${siteConfig.url}/blog/${blog.slug}`;
+  const coverImage =
+    blog.cover_image ||
+    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80';
+  const keywords = blog.focus_keywords
+    ? String(blog.focus_keywords).split(',').map((k: string) => k.trim()).filter(Boolean)
+    : blog.tags
+      ? String(blog.tags).split(',').map((t: string) => t.trim()).filter(Boolean)
+      : undefined;
+
   return {
-    title: `${blog.title} | Inventus Global`,
-    description: blog.excerpt || blog.title,
+    title,
+    description,
+    keywords,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
-      title: blog.title,
-      description: blog.excerpt || blog.title,
+      title: blog.meta_title || blog.title,
+      description,
+      url: canonicalUrl,
       type: 'article',
       publishedTime: blog.published_at
         ? new Date(blog.published_at).toISOString()
         : undefined,
+      modifiedTime: blog.updated_at
+        ? new Date(blog.updated_at).toISOString()
+        : undefined,
       authors: [blog.author_name || 'Inventus Team'],
       images: [
         {
-          url:
-            blog.cover_image ||
-            'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+          url: coverImage,
           width: 1200,
           height: 630,
           alt: blog.title,
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: blog.meta_title || blog.title,
+      description,
+      images: [coverImage],
     },
   };
 }
@@ -253,8 +280,33 @@ export default async function BlogPostPage({ params }: Props) {
     ? new Date(blog.published_at).toISOString().split('T')[0]
     : new Date().toISOString().split('T')[0];
 
+  const postUrl = blog.canonical_url || `${siteConfig.url}/blog/${blog.slug}`;
+  const articleSchema = buildArticleSchema({
+    type: 'BlogPosting',
+    headline: blog.title,
+    description: blog.meta_description || blog.excerpt || blog.title,
+    url: postUrl,
+    image: blog.cover_image || undefined,
+    datePublished: blog.published_at
+      ? new Date(blog.published_at).toISOString()
+      : undefined,
+    dateModified: blog.updated_at
+      ? new Date(blog.updated_at).toISOString()
+      : undefined,
+    authorName: blog.author_name || siteConfig.name,
+    section: blog.category || undefined,
+    keywords: tagsList,
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog' },
+    { name: blog.title, path: `/blog/${blog.slug}` },
+  ]);
+
   return (
     <div>
+      <JsonLd data={articleSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <ReadingProgress />
 
       {/* Article Header */}
