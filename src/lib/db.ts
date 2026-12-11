@@ -31,6 +31,7 @@ function toPostgresSql(sql: string): string {
       .replace(/INT\s+AUTO_INCREMENT\s+PRIMARY\s+KEY/gi, 'SERIAL PRIMARY KEY')
       .replace(/\bDATETIME\b/gi, 'TIMESTAMPTZ')
       .replace(/\bLONGTEXT\b|\bMEDIUMTEXT\b/gi, 'TEXT')
+      .replace(/\bLONGBLOB\b|\bMEDIUMBLOB\b|\bBLOB\b/gi, 'BYTEA')
       .replace(/\bTINYINT\(1\)/gi, 'SMALLINT')
       .replace(/,\s*(?:INDEX|KEY)\s+\w+\s*\([^)]+\)/gi, '')
       .replace(/\)\s*ENGINE=InnoDB[^;]*/gi, ')');
