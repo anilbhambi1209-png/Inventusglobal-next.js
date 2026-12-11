@@ -209,3 +209,24 @@ export function buildArticleSchema(params: {
     keywords: params.keywords?.length ? params.keywords.join(", ") : undefined,
   };
 }
+
+/**
+ * Builds ItemList structured data for hub pages (Services, Case Studies, Locations).
+ */
+export function buildItemListSchema(
+  name: string,
+  items: { name: string; url: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}

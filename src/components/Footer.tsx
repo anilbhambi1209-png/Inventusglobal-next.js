@@ -60,9 +60,9 @@ export default function Footer() {
               <Sparkles size={13} />
               <span>GROWTH INTELLIGENCE</span>
             </div>
-            <h3 className="footer-nl-title">
+            <h2 className="footer-nl-title">
               Get weekly high-ROAS marketing &amp; web tactics
-            </h3>
+            </h2>
           </div>
 
           <div className="footer-nl-right">
@@ -184,10 +184,10 @@ export default function Footer() {
                 <Link href="/services/local-seo">Local SEO Navi Mumbai</Link>
               </li>
               <li>
-                <Link href="/services/nextjs-web-development">Next.js Web Applications</Link>
+                <Link href="/services/web-development">Next.js Web Applications</Link>
               </li>
               <li>
-                <Link href="/services/meta-ads-instagram">Meta &amp; Instagram Ads</Link>
+                <Link href="/services/meta-ads">Meta &amp; Instagram Ads</Link>
               </li>
               <li>
                 <Link href="/services/influencer-marketing">Influencer Marketing</Link>
@@ -210,6 +210,15 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/contact">Free Growth Consultation</Link>
+              </li>
+              <li>
+                <Link href="/locations">Areas We Serve</Link>
+              </li>
+              <li>
+                <Link href="/locations/navi-mumbai">Navi Mumbai Agency</Link>
+              </li>
+              <li>
+                <Link href="/locations/mumbai">Mumbai Agency</Link>
               </li>
               <li>
                 <Link href="/services">All Agency Capabilities</Link>
@@ -259,7 +268,7 @@ export default function Footer() {
             <span>•</span>
             <Link href="/contact">Terms of Service</Link>
             <span>•</span>
-            <Link href="/blog">Sitemap</Link>
+            <a href="/sitemap.xml">Sitemap</a>
           </div>
         </div>
       </div>

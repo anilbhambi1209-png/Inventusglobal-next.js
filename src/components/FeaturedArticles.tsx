@@ -145,7 +145,7 @@ export default function FeaturedArticles({ blogs }: FeaturedArticlesProps) {
                   </div>
 
                   <div className="articles-side-content">
-                    <h4 className="articles-side-title">{b.title}</h4>
+                    <h3 className="articles-side-title">{b.title}</h3>
                     <p className="articles-side-excerpt">
                       {b.excerpt || "Actionable marketing insights and technical performance optimization."}
                     </p>

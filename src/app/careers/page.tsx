@@ -32,7 +32,7 @@ const defaultPositions: JobPosition[] = [
     description:
       "Lead high-budget Google Ads and Meta campaign architectures. Optimize ROAS, manage CPA thresholds, and build automated negative keyword funnels.",
     requirements: [
-      "Proven track record managing â‚¹5L+ monthly ad spend",
+      "Proven track record managing ₹5L+ monthly ad spend",
       "Expertise in Google Ads (Search, PMax, Shopping) & Meta Ads",
       "Strong understanding of GA4, GTM, and server-side tracking",
       "Ability to analyze CVR, CTR, CAC, and LTV metrics",
@@ -172,7 +172,7 @@ export default function CareersPage() {
     {
       icon: <Building2 className={styles.perkIcon} size={24} />,
       title: "Prime Juinagar Office",
-      desc: "Work out of our modern office in Ellora, Sector 11, opposite Juinagar Railway Station with great connectivity.",
+      desc: "Work out of our modern office in Ellora Fiesta, Sector 11, opposite Juinagar Railway Station with great connectivity.",
     },
     {
       icon: <Users className={styles.perkIcon} size={24} />,
@@ -285,9 +285,9 @@ export default function CareersPage() {
               </p>
               
               <div className={styles.applyOfficeBox}>
-                <h4 className={styles.officeTitle}>Corporate Headquarters</h4>
+                <h3 className={styles.officeTitle}>Corporate Headquarters</h3>
                 <p className={styles.officeText}>{siteConfig.address.full}</p>
-                <p className={styles.officeTiming}>Operating Hours: Monâ€“Sat (10:00 AM â€“ 7:30 PM)</p>
+                <p className={styles.officeTiming}>Operating Hours: Mon–Sat (10:00 AM – 7:30 PM)</p>
               </div>
             </div>
 

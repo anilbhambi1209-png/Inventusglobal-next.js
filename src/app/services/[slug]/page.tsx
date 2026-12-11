@@ -52,6 +52,14 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   return {
     title: `${service.title} | Inventus Global Navi Mumbai`,
     description: service.shortDesc,
+    keywords: [
+      service.title,
+      service.shortTitle,
+      `${service.shortTitle} Navi Mumbai`,
+      `${service.shortTitle} India`,
+      service.category,
+      siteConfig.name,
+    ],
     alternates: {
       canonical: canonicalUrl,
     },
@@ -82,6 +90,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const relatedCaseStudy = service.relatedCaseStudySlug
     ? getCaseStudyBySlug(service.relatedCaseStudySlug)
     : null;
+
+  const relatedServices = getAllServices()
+    .filter((s) => s.slug !== service.slug)
+    .slice(0, 3);
 
   const serviceSchema = buildServiceSchema({
     name: service.title,
@@ -202,9 +214,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <span style={{ fontSize: "1.8rem", fontWeight: 900, color: "var(--primary)", display: "block", marginBottom: "8px", lineHeight: 1 }}>
                   {step.step}
                 </span>
-                <h4 style={{ fontSize: "1.05rem", fontWeight: 800, color: "var(--text-heading)", marginBottom: "8px" }}>
+                <h3 style={{ fontSize: "1.05rem", fontWeight: 800, color: "var(--text-heading)", marginBottom: "8px" }}>
                   {step.title}
-                </h4>
+                </h3>
                 <p style={{ fontSize: "0.88rem", color: "var(--text-body)", lineHeight: "1.65", margin: 0 }}>
                   {step.description}
                 </p>
@@ -260,9 +272,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <Badge variant="amber" style={{ marginBottom: "12px" }}>
                   Verified Case Study
                 </Badge>
-                <h3 style={{ fontSize: "1.6rem", fontWeight: 800, color: "#ffffff", marginBottom: "8px" }}>
+                <h2 style={{ fontSize: "1.6rem", fontWeight: 800, color: "#ffffff", marginBottom: "8px" }}>
                   {relatedCaseStudy.client}: {relatedCaseStudy.headline}
-                </h3>
+                </h2>
                 <p style={{ color: "#94a3b8", fontSize: "0.95rem", margin: 0, maxWidth: "680px" }}>
                   {relatedCaseStudy.summary}
                 </p>
@@ -291,9 +303,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               {service.faqs.map((faq, idx) => (
                 <div key={idx} style={{ background: "#ffffff", border: "1px solid var(--border-light)", borderRadius: "var(--radius-md)", padding: "24px" }}>
-                  <h4 style={{ fontSize: "1.05rem", fontWeight: 800, color: "var(--text-heading)", marginBottom: "8px" }}>
+                  <h3 style={{ fontSize: "1.05rem", fontWeight: 800, color: "var(--text-heading)", marginBottom: "8px" }}>
                     {faq.question}
-                  </h4>
+                  </h3>
                   <p style={{ fontSize: "0.92rem", color: "var(--text-body)", lineHeight: "1.7", margin: 0 }}>
                     {faq.answer}
                   </p>
@@ -303,6 +315,55 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </Container>
         </section>
       )}
+
+      {/* Complementary Services Internal Links */}
+      <section style={{ padding: "56px 0", background: "#ffffff", borderTop: "1px solid var(--border-light)" }}>
+        <Container>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "16px", marginBottom: "24px" }}>
+            <h2 style={{ fontSize: "1.45rem", fontWeight: 800, color: "var(--text-heading)", margin: 0 }}>
+              Complementary Growth Capabilities
+            </h2>
+            <Link href="/locations" style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--primary)", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <span>Explore Areas We Serve</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px" }}>
+            {relatedServices.map((rel) => (
+              <Link
+                key={rel.slug}
+                href={`/services/${rel.slug}`}
+                style={{
+                  background: "#f8fafc",
+                  border: "1px solid var(--border-light)",
+                  borderRadius: "var(--radius-md)",
+                  padding: "22px",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
+                <div>
+                  <span style={{ fontSize: "0.75rem", fontWeight: 800, color: "var(--primary)", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
+                    {rel.category}
+                  </span>
+                  <h3 style={{ fontSize: "1.05rem", fontWeight: 800, color: "var(--text-heading)", marginBottom: "6px" }}>
+                    {rel.title}
+                  </h3>
+                  <p style={{ fontSize: "0.86rem", color: "var(--text-body)", lineHeight: 1.55, marginBottom: "12px" }}>
+                    {rel.shortDesc}
+                  </p>
+                </div>
+                <span style={{ fontSize: "0.86rem", fontWeight: 700, color: "var(--primary)", display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                  <span>Explore {rel.shortTitle}</span>
+                  <ArrowRight size={13} />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
 
       {/* Bottom Conversion CTA */}
       <BottomCtaSection

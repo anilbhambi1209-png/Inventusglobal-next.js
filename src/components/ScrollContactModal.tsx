@@ -371,7 +371,7 @@ export default function ScrollContactModal() {
               {/* Micro Trust Proof */}
               <div className="simple-modal-footer-proof">
                 <ShieldCheck size={13} className="text-orange" />
-                <span>100% Free &amp; Confidential â€¢ 4-Hour Response â€¢ Ellora Fiesta, Juinagar</span>
+                <span>100% Free &amp; Confidential • 4-Hour Response • Ellora Fiesta, Juinagar</span>
               </div>
             </form>
           </div>

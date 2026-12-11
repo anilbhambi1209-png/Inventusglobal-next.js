@@ -14,12 +14,12 @@ export const servicesData: ServiceItem[] = [
     heroDesc:
       "Stop burning marketing budget on vanity impressions and unqualified clicks. Our senior paid media team at Ellora Fiesta, Juinagar builds granular Google Search, Shopping, and Performance Max funnels designed to deliver measurable client revenue.",
     metricsHighlight: "Average 3.8x ROAS across 180+ active campaigns",
-    turnaroundTime: "Campaigns live in 5â€“7 business days",
+    turnaroundTime: "Campaigns live in 5–7 business days",
     suitableFor: [
       "Real Estate developers seeking verified high-ticket buyer inquiries",
       "Healthcare chains and multi-specialty diagnostic centers",
       "B2B enterprises needing qualified executive demo requests",
-      "D2C brands scaling beyond â‚¹10L/month revenue",
+      "D2C brands scaling beyond ₹10L/month revenue",
     ],
     deliverables: [
       {
@@ -50,7 +50,7 @@ export const servicesData: ServiceItem[] = [
       { step: "04", title: "Continuous Iterative Scale", description: "Weekly negative keyword expansion, ad creative refreshes, and budget scaling on winning segments." },
     ],
     faqs: [
-      { question: "What is the minimum recommended ad budget?", answer: "We recommend starting with a minimum ad spend of â‚¹40,000 to â‚¹75,000/month to allow Google's machine learning algorithms to exit the learning phase and generate statistically significant conversion volume." },
+      { question: "What is the minimum recommended ad budget?", answer: "We recommend starting with a minimum ad spend of ₹40,000 to ₹75,000/month to allow Google's machine learning algorithms to exit the learning phase and generate statistically significant conversion volume." },
       { question: "Do you charge a percentage of ad spend or a flat fee?", answer: "We operate on transparent, tiered monthly management retainers based on campaign scope and complexity, with zero hidden markups on ad spend." },
       { question: "How soon do we see inquiries?", answer: "Once tracking and compliance approvals are complete (typically 5 to 7 days), ads go live immediately, and initial inquiries often arrive within the first 48 hours." },
     ],
@@ -69,7 +69,7 @@ export const servicesData: ServiceItem[] = [
     heroDesc:
       "Forget keyword stuffing and low-quality spam backlinks. We engineer search architecture that wins top 3 organic rankings in Google and gets your brand cited in AI answer engines like ChatGPT Search and Google AI Overviews.",
     metricsHighlight: "+240% Average organic pipeline growth in 6 months",
-    turnaroundTime: "Initial algorithmic improvements in 60â€“90 days",
+    turnaroundTime: "Initial algorithmic improvements in 60–90 days",
     suitableFor: [
       "Companies tired of rising PPC ad costs wanting durable organic equity",
       "Multi-location brands in Mumbai, Navi Mumbai, and Thane",
@@ -118,7 +118,7 @@ export const servicesData: ServiceItem[] = [
     heroDesc:
       "When local prospects search 'best agency near me' or look for specialized clinics and showrooms on Google Maps, being outside the 3-pack means losing 70% of clicks. We optimize your local presence for maximum local phone calls and showroom visits.",
     metricsHighlight: "Average +180% local phone inquiries within 90 days",
-    turnaroundTime: "Local profile ranking improvements in 30â€“45 days",
+    turnaroundTime: "Local profile ranking improvements in 30–45 days",
     suitableFor: [
       "Retail showrooms, medical clinics, and dental chains",
       "Real estate sales offices and luxury project sites",
@@ -188,7 +188,7 @@ export const servicesData: ServiceItem[] = [
     heroDesc:
       "We don't build bloated, slow WordPress templates. We engineer bespoke, lightning-fast web applications using Next.js 15, TypeScript, and clean modular CSS. Every layout, typography choice, and CTA is calibrated for measurable lead conversion.",
     metricsHighlight: "0.8s Average load time & +30% higher page conversion rates",
-    turnaroundTime: "Custom web platform launched in 3â€“4 weeks",
+    turnaroundTime: "Custom web platform launched in 3–4 weeks",
     suitableFor: [
       "Brands wanting to replace clunky, slow legacy websites",
       "High-growth startups needing enterprise speed and modern aesthetics",
@@ -260,7 +260,7 @@ export const servicesData: ServiceItem[] = [
     metricsHighlight: "Average +34% uplift in landing page conversion rates",
     turnaroundTime: "Initial CRO audit delivered within 5 business days",
     suitableFor: [
-      "Companies spending â‚¹1L+/month on ads wanting to squeeze higher ROI",
+      "Companies spending ₹1L+/month on ads wanting to squeeze higher ROI",
       "Websites with high traffic but disappointing inquiry volumes",
       "SaaS and e-commerce checkout flows",
     ],

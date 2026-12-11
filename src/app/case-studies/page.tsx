@@ -3,7 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { TrendingUp, ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { getAllCaseStudies } from "@/data/case-studies";
-import { buildBreadcrumbSchema } from "@/lib/seo";
+import { siteConfig } from "@/config/site";
+import { buildBreadcrumbSchema, buildItemListSchema } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Badge from "@/components/ui/Badge";
@@ -32,10 +33,18 @@ export default function CaseStudiesPage() {
     { name: "Home", path: "/" },
     { name: "Case Studies", path: "/case-studies" },
   ]);
+  const itemListSchema = buildItemListSchema(
+    "Inventus Global Verified Case Studies",
+    cases.map((c) => ({
+      name: `${c.client} - ${c.headline}`,
+      url: `${siteConfig.url}/case-studies/${c.slug}`,
+    }))
+  );
 
   return (
     <div>
       <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={itemListSchema} />
       {/* Header */}
       <section style={{ background: "linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)", padding: "72px 0 48px", borderBottom: "1px solid var(--border-light)" }}>
         <Container>
@@ -125,7 +134,7 @@ export default function CaseStudiesPage() {
 
                   <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
                     <Button href={`/case-studies/${c.slug}`} variant="primary" size="md">
-                      <span>View Full Breakdown</span>
+                      <span>Read {c.client} Case Study</span>
                       <ArrowRight size={14} />
                     </Button>
                     <Button href="/contact" variant="outline" size="md">

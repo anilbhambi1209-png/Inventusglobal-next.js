@@ -66,13 +66,13 @@ const growthPillars: GrowthPillar[] = [
       },
       {
         title: "Meta Ads (Instagram & Facebook)",
-        href: "/services/meta-ads-instagram",
+        href: "/services/meta-ads",
         desc: "Direct-response creative testing, dynamic catalog ads & profitable retargeting funnels.",
         tag: "Paid Social Scale",
       },
       {
         title: "LinkedIn B2B Account Targeting",
-        href: "/services/linkedin-b2b-marketing",
+        href: "/services/google-ads-ppc",
         desc: "Reach verified C-suite executives, senior directors & enterprise decision-makers.",
         tag: "B2B Account Marketing",
       },
@@ -85,7 +85,7 @@ const growthPillars: GrowthPillar[] = [
     services: [
       {
         title: "Next.js 15 Web Applications",
-        href: "/services/nextjs-web-development",
+        href: "/services/web-development",
         desc: "Custom headless portals and web applications engineered for 100/100 Core Web Vitals speed.",
         tag: "Headless Architecture",
       },
@@ -104,7 +104,7 @@ const growthPillars: GrowthPillar[] = [
     services: [
       {
         title: "Organic Social Media & Content",
-        href: "/services/social-media-content",
+        href: "/services/social-media-growth",
         desc: "High-retention short-form video hooks, visual brand guidelines & active community growth.",
         tag: "Reels & Brand Identity",
       },

@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { getAllBlogs } from "@/utils/blogStore";
 import { getAllServices } from "@/data/services";
 import { getAllCaseStudies } from "@/data/case-studies";
+import { getAllLocations } from "@/data/locations";
 
 export const revalidate = 1800; // Refresh sitemap at most every 30 minutes (or immediately via revalidatePath)
 
@@ -65,6 +66,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  // Regional geo-landing pages
+  const locations = getAllLocations();
+  const locationUrls: MetadataRoute.Sitemap = locations.map((loc) => ({
+    url: `${baseUrl}/locations/${loc.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
   return [
     {
       url: baseUrl,
@@ -77,6 +87,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/locations`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/case-studies`,
@@ -115,6 +131,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     ...serviceUrls,
+    ...locationUrls,
     ...caseStudyUrls,
     ...blogUrls,
   ];

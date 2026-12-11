@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { getAllCaseStudies, getCaseStudyBySlug } from "@/data/case-studies";
+import { getAllServices } from "@/data/services";
 import { siteConfig } from "@/config/site";
 import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -244,6 +245,44 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
                 </div>
               </div>
             )}
+            {/* Related Services Links */}
+            <div
+              style={{
+                background: "#f8fafc",
+                border: "1px solid var(--border-light)",
+                borderRadius: "var(--radius-lg)",
+                padding: "28px",
+              }}
+            >
+              <h2 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--text-heading)", marginBottom: "14px" }}>
+                Growth Services Behind These Results
+              </h2>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+                {getAllServices()
+                  .slice(0, 5)
+                  .map((srv) => (
+                    <Link
+                      key={srv.slug}
+                      href={`/services/${srv.slug}`}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "6px",
+                        padding: "9px 14px",
+                        borderRadius: "8px",
+                        background: "#ffffff",
+                        border: "1px solid var(--border-light)",
+                        fontSize: "0.88rem",
+                        fontWeight: 700,
+                        color: "var(--text-heading)",
+                      }}
+                    >
+                      <span>{srv.shortTitle}</span>
+                      <ArrowRight size={13} style={{ color: "var(--primary)" }} />
+                    </Link>
+                  ))}
+              </div>
+            </div>
           </div>
         </Container>
       </section>

@@ -26,7 +26,7 @@ export const milestonesData: Milestone[] = [
   },
   {
     year: "2026",
-    title: "500+ Clients & â‚¹18.5 Cr+ Revenue",
+    title: "500+ Clients & ₹18.5 Cr+ Revenue",
     desc: "Recognized as a premier performance marketing and Next.js web engineering agency across Navi Mumbai, Mumbai, and Thane.",
     badge: "Excellence",
   },

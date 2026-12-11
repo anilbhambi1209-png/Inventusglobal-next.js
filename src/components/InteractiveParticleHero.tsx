@@ -607,7 +607,7 @@ export default function InteractiveParticleHero() {
           </h1>
 
           <p className="hero-particle-subtitle">
-            Inventus Global is a performance-driven digital marketing agency based in Navi Mumbai, specializing in scalable growth strategies that deliver measurable results.
+            Inventus Global is a performance-driven digital marketing agency in Navi Mumbai—helping brands across Mumbai, India, and global markets scale with Google Ads, SEO, and Next.js.
           </p>
 
           {/* Action CTA Buttons */}

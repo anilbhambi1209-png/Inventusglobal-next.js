@@ -83,7 +83,7 @@ export default function BlogListing({ initialBlogs }: BlogListingProps) {
         {filteredBlogs.length === 0 ? (
           <div style={{ textAlign: "center", padding: "80px 20px" }}>
             <BookOpen size={44} style={{ color: "#94a3b8", margin: "0 auto 14px" }} />
-            <h3 style={{ fontSize: "1.3rem", fontWeight: 700, marginBottom: "6px" }}>No articles match your search</h3>
+            <h2 style={{ fontSize: "1.3rem", fontWeight: 700, marginBottom: "6px" }}>No articles match your search</h2>
             <p style={{ color: "var(--text-muted)", marginBottom: "18px" }}>
               Try adjusting your search query or switching to another category.
             </p>
@@ -144,9 +144,9 @@ export default function BlogListing({ initialBlogs }: BlogListingProps) {
                       {blog.category}
                     </span>
                     <Link href={`/blog/${blog.slug}`}>
-                      <h3 className="blog-list-title">
+                      <h2 className="blog-list-title">
                         {blog.title}
-                      </h3>
+                      </h2>
                     </Link>
                     <p style={{ color: "var(--text-body)", fontSize: "0.94rem", lineHeight: "1.65", margin: "0 0 12px" }}>
                       {blog.excerpt}

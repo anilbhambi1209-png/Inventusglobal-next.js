@@ -106,7 +106,7 @@ export default function WhyUsPage() {
             {pillars.map((pillar, i) => (
               <div key={i} className={styles.pillarCard}>
                 <div className={styles.pillarIconWrap}>{pillar.icon}</div>
-                <h3 className={styles.pillarTitle}>{pillar.title}</h3>
+                <h2 className={styles.pillarTitle}>{pillar.title}</h2>
                 <p className={styles.pillarDesc}>{pillar.desc}</p>
               </div>
             ))}

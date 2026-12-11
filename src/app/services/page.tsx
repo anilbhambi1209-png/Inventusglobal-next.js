@@ -13,7 +13,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { getAllServices } from "@/data/services";
-import { buildBreadcrumbSchema } from "@/lib/seo";
+import { siteConfig } from "@/config/site";
+import { buildBreadcrumbSchema, buildItemListSchema } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Badge from "@/components/ui/Badge";
@@ -56,10 +57,18 @@ export default function ServicesPage() {
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
   ]);
+  const itemListSchema = buildItemListSchema(
+    "Inventus Global Growth & Performance Services",
+    services.map((s) => ({
+      name: s.title,
+      url: `${siteConfig.url}/services/${s.slug}`,
+    }))
+  );
 
   return (
     <div>
       <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={itemListSchema} />
       {/* Services Hub Hero Header */}
       <section style={{ background: "linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)", padding: "72px 0 48px", borderBottom: "1px solid var(--border-light)" }}>
         <Container>
@@ -121,7 +130,7 @@ export default function ServicesPage() {
                         href={`/services/${srv.slug}`}
                         style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--primary)", fontWeight: 700, fontSize: "0.9rem" }}
                       >
-                        <span>View Strategy &amp; Deliverables</span>
+                        <span>Explore {srv.shortTitle}</span>
                         <ArrowRight size={14} />
                       </Link>
                     </div>

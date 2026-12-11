@@ -12,6 +12,7 @@ import { TableOfContentItem } from '@/types/blog';
 import { ArrowLeft, Calendar, Clock, Sparkles } from 'lucide-react';
 
 import { getAllBlogs, getBlogBySlug } from '@/utils/blogStore';
+import { getAllServices } from '@/data/services';
 import { siteConfig } from '@/config/site';
 import { buildArticleSchema, buildBreadcrumbSchema } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
@@ -480,7 +481,7 @@ export default async function BlogPostPage({ params }: Props) {
               >
                 Inventus Global Marketing
               </span>
-              <h3
+              <h2
                 style={{
                   fontSize: '1.5rem',
                   fontWeight: 800,
@@ -490,11 +491,11 @@ export default async function BlogPostPage({ params }: Props) {
                 }}
               >
                 Need Help Implementing These Strategies?
-              </h3>
+              </h2>
               <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '0.96rem', lineHeight: '1.6' }}>
                 Schedule a complimentary 30-minute growth diagnostic session with our marketing architects.
               </p>
-              <div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
                 <Link
                   href="/contact"
                   className="btn-primary"
@@ -502,6 +503,33 @@ export default async function BlogPostPage({ params }: Props) {
                 >
                   Book Free Strategy Consultation →
                 </Link>
+                <Link
+                  href="/services"
+                  style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--primary)' }}
+                >
+                  Explore All Services →
+                </Link>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
+                {getAllServices()
+                  .slice(0, 4)
+                  .map((srv) => (
+                    <Link
+                      key={srv.slug}
+                      href={`/services/${srv.slug}`}
+                      style={{
+                        fontSize: '0.82rem',
+                        fontWeight: 600,
+                        padding: '6px 12px',
+                        borderRadius: '6px',
+                        background: '#ffffff',
+                        border: '1px solid var(--border-hairline)',
+                        color: 'var(--text-heading)',
+                      }}
+                    >
+                      {srv.shortTitle}
+                    </Link>
+                  ))}
               </div>
             </div>
           </main>

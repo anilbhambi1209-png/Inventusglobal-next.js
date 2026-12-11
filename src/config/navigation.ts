@@ -30,9 +30,9 @@ export const navigationConfig = {
       services: [
         { title: "Search Engine Optimization (SEO)", href: "/services/search-engine-optimization", isPopular: true },
         { title: "Local SEO & Google Maps Juinagar", href: "/services/local-seo", isPopular: true },
-        { title: "AI Search & GEO Optimization", href: "/services/ai-search-optimization" },
+        { title: "AI Search & GEO Optimization", href: "/services/search-engine-optimization" },
         { title: "Authority Content Marketing", href: "/services/content-marketing" },
-        { title: "Digital PR & High-DA Mentions", href: "/services/digital-pr" },
+        { title: "Digital PR & High-DA Mentions", href: "/services/content-marketing" },
         { title: "Influencer Brand Partnerships", href: "/services/influencer-marketing" },
         { title: "Organic Social Media Growth", href: "/services/social-media-growth" },
         { title: "Email Marketing & CRM Nurture", href: "/services/content-marketing" },
