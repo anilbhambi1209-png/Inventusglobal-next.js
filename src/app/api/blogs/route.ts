@@ -38,6 +38,7 @@ async function ensureBlogsTable() {
       author_avatar VARCHAR(500),
       reading_time VARCHAR(50),
       status VARCHAR(50) DEFAULT 'published',
+      is_published SMALLINT DEFAULT 1,
       meta_title VARCHAR(500),
       meta_description TEXT,
       focus_keywords TEXT,
@@ -47,6 +48,7 @@ async function ensureBlogsTable() {
       updated_at TIMESTAMPTZ DEFAULT NOW()
     );
   `);
+  await pool.query(`ALTER TABLE blogs ADD COLUMN IF NOT EXISTS is_published SMALLINT DEFAULT 1;`);
   blogsTableInitialized = true;
 }
 
