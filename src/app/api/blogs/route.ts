@@ -19,9 +19,41 @@ function calculateReadingTime(htmlContent: string): string {
   return `${minutes} min read`;
 }
 
+let blogsTableInitialized = false;
+
+async function ensureBlogsTable() {
+  if (blogsTableInitialized) return;
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS blogs (
+      id SERIAL PRIMARY KEY,
+      slug VARCHAR(255) UNIQUE NOT NULL,
+      title VARCHAR(500) NOT NULL,
+      excerpt TEXT,
+      content TEXT NOT NULL,
+      cover_image VARCHAR(500),
+      category VARCHAR(255),
+      tags TEXT,
+      author_name VARCHAR(255),
+      author_role VARCHAR(255),
+      author_avatar VARCHAR(500),
+      reading_time VARCHAR(50),
+      status VARCHAR(50) DEFAULT 'published',
+      meta_title VARCHAR(500),
+      meta_description TEXT,
+      focus_keywords TEXT,
+      canonical_url VARCHAR(500),
+      published_at TIMESTAMPTZ DEFAULT NOW(),
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+  blogsTableInitialized = true;
+}
+
 // GET all published blogs
 export async function GET(request: Request) {
   try {
+    await ensureBlogsTable();
     const { searchParams } = new URL(request.url);
     const includeDrafts = searchParams.get('includeDrafts') === 'true';
 
@@ -76,6 +108,7 @@ export async function GET(request: Request) {
 // POST create a new blog
 export async function POST(request: Request) {
   try {
+    await ensureBlogsTable();
     const authorized = await isAuthenticated(request);
     if (!authorized) {
       return NextResponse.json(
