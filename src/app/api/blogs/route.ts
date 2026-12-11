@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import pool from '@/lib/db';
 import type { RowDataPacket, ResultSetHeader } from 'mysql2';
 import { isAuthenticated } from '@/lib/auth';
@@ -192,6 +193,9 @@ export async function POST(request: Request) {
       focusKeywords || null,
       isPublished ? 1 : 0,
     ]);
+
+    revalidatePath('/');
+    revalidatePath('/blog');
 
     return NextResponse.json(
       {
