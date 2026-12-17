@@ -1,6 +1,6 @@
 ---
 description: Enforces scalable CSS architecture and prevents monolithic styles dumping in globals.css
-globs: ["**/*.css", "**/*.tsx", "**/*.ts", "**/*.jsx", "**/*.js"]
+globs: "**/*.css, **/*.tsx, **/*.ts, **/*.jsx, **/*.js"
 ---
 
 # Scalable CSS Architecture Rules for Inventus Global
